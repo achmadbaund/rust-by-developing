@@ -1,0 +1,29 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (keep directory structure but ignore files)
+uploads/audio/*
+uploads/images/*
+!uploads/audio/.gitkeep
+!uploads/images/.gitkeep
+
+# Logs
+*.log

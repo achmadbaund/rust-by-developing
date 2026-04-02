@@ -1,0 +1,61 @@
+[package]
+name = "obs_api"
+version = "1.0.0"
+edition = "2021"
+authors = ["Merhaba Team"]
+description = "OBS API for Merhaba Turkish Language Learning Platform"
+
+[dependencies]
+# Web framework
+actix-web = "4.4"
+actix-cors = "0.7"
+actix-multipart = "0.6"
+actix-files = "0.6"
+
+# Database
+mongodb = { version = "2.8", default-features = false, features = ["tokio-runtime", "openssl-tls"] }
+bson = "2.10"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# UUID generation
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Authentication
+jsonwebtoken = "9.2"
+bcrypt = "0.15"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# Logging
+env_logger = "0.11"
+log = "0.4"
+
+# Configuration
+dotenv = "0.15"
+
+# OpenAPI/Swagger
+utoipa = { version = "4.2", features = ["chrono"] }
+utoipa-swagger-ui = { version = "4.0", features = ["actix-web"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+futures = "0.3"
+
+# File handling
+mime = "0.3"
+mime_guess = "2.0"
+
+[dev-dependencies]
+tokio-test = "0.4"
