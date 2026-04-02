@@ -18,7 +18,7 @@ Rust backend service for the Merhaba Online Booking System (OBS) - Turkish Langu
 
 - **Language**: Rust (Edition 2021)
 - **Web Framework**: Actix-Web 4.4
-- **Database**: SQLx with MySQL (TiDB Cloud compatible)
+- **Database**: MongoDB (official driver, TLS)
 - **Authentication**: JWT (jsonwebtoken) + bcrypt
 - **API Documentation**: Utoipa + Swagger UI
 - **Validation**: Validator crate
@@ -26,7 +26,7 @@ Rust backend service for the Merhaba Online Booking System (OBS) - Turkish Langu
 ## Prerequisites
 
 - Rust 1.70+ (install from [rustup.rs](https://rustup.rs/))
-- MySQL/TiDB database
+- MongoDB cluster (Atlas atau self-hosted)
 - (Optional) OpenSSL dev libraries for build
 
 ## Installation
@@ -52,15 +52,18 @@ cargo build
 
 ### 4. Configure Environment
 
-The `.env` file is already configured for TiDB Cloud:
+Salin `.env` dari contoh di bawah. **Jangan** menaruh URI atau password asli di README / commit Git.
 
 ```env
-DATABASE_URL=mysql://4YAxyA8GfMuQTqt.root:KlNGUzTy0bWnLExt@gateway01.eu-central-1.prod.aws.tidbcloud.com:4000/merhaba_obs
-JWT_SECRET=merhaba-super-secret-jwt-key-change-in-production-2024
+MONGO_URI=mongodb+srv://USER:PASSWORD@cluster.example.mongodb.net/?retryWrites=true&w=majority
+MONGO_DB=merhaba
+JWT_SECRET=ganti-dengan-string-acak-panjang
 HOST=0.0.0.0
 PORT=8080
 RUST_LOG=info
 ```
+
+Variabel sensitif hanya di file `.env` lokal (sudah di `.gitignore`).
 
 ### 5. Run Development Server
 
@@ -362,9 +365,9 @@ docker run -p 8080:8080 --env-file .env merhaba-obs-api
 ### Database Connection Issues
 
 If you see connection errors:
-- Verify TiDB Cloud credentials
-- Check network connectivity
-- Ensure TiDB Cloud allows connections from your IP
+- Verify `MONGO_URI` / `MONGO_DB` and DB user password
+- Check network connectivity and Atlas IP allowlist / VPC
+- TLS: pastikan cluster memakai connection string yang didukung driver
 
 ### Build Errors
 
